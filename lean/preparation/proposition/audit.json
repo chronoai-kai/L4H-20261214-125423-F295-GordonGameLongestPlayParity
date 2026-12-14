@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一元群只有空局合法，最大长度为零。",
+      "clause": "longest-exists",
+      "conclusion": "非空的可取长度集合存在最大元，选一条达到此长度的局。",
+      "definitions": "最长要求步列合法，且每条合法步列长度都不超过它。",
+      "dependencies": "含起点的位置互异，长度不超过群阶，从而步数有上界。",
+      "hypotheses": "只要求群及其有限类型实例，无需存在完整的有向台阶。",
+      "nonvacuity": "单位元单独构成空局的位置列，互异条件成立。",
+      "quantifiers": "对每个有限群存在至少一条达到最大长度的合法步列。",
+      "scope_and_credit": "第三页证明首句给出存在性，未要求最长局唯一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在二阶群走完唯一非单位元后，已无合法步长。",
+      "clause": "terminal",
+      "conclusion": "若存在合法延伸，其长度多一，立即违反最长条件。",
+      "definitions": "终局谓词逐一排除追加一步后的合法性。",
+      "dependencies": "单元素列表拼接使列表长度加一，用自然数严格序排除延伸。",
+      "hypotheses": "使用最长局对所有合法局给出的长度上界。",
+      "nonvacuity": "最长局由首条保证存在，终局断言有实际适用对象。",
+      "quantifiers": "任取一个最长局，对任意群元素都不能将其追加为合法步。",
+      "scope_and_credit": "第三页不能走的一方负，所需方向是最长局必为终局。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零步终局白负，走一步即结束时白胜，均符合奇偶判据。",
+      "clause": "winner-parity",
+      "conclusion": "按步数归纳，奇数步后轮到黑方，偶数步后轮到白方。",
+      "definitions": "白胜要求游戏已终止且下个行棋方为黑方。",
+      "dependencies": "使用上一条的终局性，递归布尔取反实现每一步换方。",
+      "hypotheses": "白方先行，双方轮流行棋，轮到而不能走者负。",
+      "nonvacuity": "三阶循环群走一步后余下非单位元会返回起点，故最长一步也适用。",
+      "quantifiers": "对任意最长局，白方胜与这条局的步数为奇数双向等价。",
+      "scope_and_credit": "第三页胜方判据适用于最长局，不要求存在满序列或必胜策略。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一阶群空局已满而白负，二阶群一步已满而白胜。",
+      "clause": "full-terrace",
+      "conclusion": "最长局长度加一等于群阶，故白方胜当且仅当群阶为偶数。",
+      "definitions": "完整台阶见证为步数加一等于群阶的合法步列。",
+      "dependencies": "满序列给出长度下界，互异位置给出上界，再应用奇偶判据。",
+      "hypotheses": "完整台阶只在本条作为前提，未加入之前的无条件断言。",
+      "nonvacuity": "二阶群的非单位元单步合法，位置恰遍历整个群。",
+      "quantifiers": "对每个有限群的每个最长局，在存在完整台阶时断言长度及胜方。",
+      "scope_and_credit": "对应第三页可序列化群的条件结论，未向无满序列的群推广。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d49ae8f26f1d519842191adbd8264108c0f5aa53f56f4c133301b6ded543c40b",
+  "repository": "lean4human/L4H-20261214-125423-F295-GordonGameLongestPlayParity",
+  "reviewer_operation": "site-review-BQuhhP2Y_zbr1GOSL-SVHgkW20aotR71EEVFoIraVi0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "遍历每个有限群，先断言存在最长合法局，再对每个最长局断言终局性与胜负。从单位元起按顺序右乘，步长互异且排除单位元，所有累计位置互异。白方先行，每步交换行棋方，终局由无合法追加步定义。有限性已足以推出最长局存在及其胜负判据，完整有向台阶的存在只用于最后两个群阶结论。若还能追加一步便超过最长长度。终局轮到黑方等价于步数为奇数，此时白胜。有满长局时最长长度加一等于群阶，故白胜等价于群阶为偶数。平凡群只能走空局，白方无步可走而负，长度零且群阶一。二阶群可走一步，此时白胜。空步列给出一个合法长度，含起点的互异位置列长度不超过群阶，非空有界的自然数长度集存在最大元。由累计位置无重复和有限基数比较得到上界。对步数归纳，行棋方从白方开始逐次取反，得到终局轮次的奇偶关系。第二页命题一和第三页证明讨论最大长度的合法局。并非每个无法延伸的局都最长，这里也没有声称先手有必胜策略。",
+  "source_digest": "a7708da6340164bea96a6a41824c1fab1dcd54ebd01e8400d85e4e72ce6c68bf",
+  "target_id": "proposition"
+}
