@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "01fa16d48cc1cc6757205ab0c3e32990d08c4bf1ea652654419077121e786ded",
-      "source": {
-        "revision": "9e2ca9220d1e81343d0cc5091cf2238ff6f3924b",
-        "path": "README.md",
-        "sha256": "a7708da6340164bea96a6a41824c1fab1dcd54ebd01e8400d85e4e72ce6c68bf",
-        "authors": [
-          "Tong Niu"
-        ],
-        "locator": "Page 2, Proposition 1, with proof in Section 2",
-        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "For a finite group, a longest legal play exists. White wins every longest play exactly when its length is odd. If a full directed terrace exists, all longest plays have length one less than the group order, and White wins them exactly when the order is even.",
@@ -35,7 +23,43 @@
           "title": "Gordon 游戏最长对局的胜方奇偶性",
           "value": "这条命题将完整有向台阶序列与最长对局的长度和胜方联系起来。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "In the cyclic group of order three, the only unused second step returns to the identity. A longest play has length one, the terminal turn belongs to Black, and White wins even though there is no full terrace.",
+        "correspondence": {
+          "conclusion": "For a finite group, a longest legal play exists. White wins every longest play exactly when its length is odd. If a full directed terrace exists, all longest plays have length one less than the group order, and White wins them exactly when the order is even.",
+          "correspondence": "The unconditional winner equivalence is asserted for each longest play. The full-terrace premise is used only for the length and group-order parity statements.",
+          "definitions": "Legal moves maintain the distinct steps and positions of a partial directed terrace. The turn alternates recursively from White. The absence of any legal one-step extension determines when the player to move loses.",
+          "hypotheses": "Use the finite group with the stated order or multiplication. In the Gordon game White starts at the identity. Both the new position and the step must be unused. A player who cannot move loses.",
+          "reviewer": "site-review-BQuhhP2Y_zbr1GOSL-SVHgkW20aotR71EEVFoIraVi0",
+          "scope": "Page 2, Proposition 1, with proof in Section 2",
+          "source_statement": "Some play has length L(G) and none is longer. The player who cannot move at the end of such a play loses; that player makes move L(G)+1 and is White iff L(G)+1 is odd iff L(G) is even. So the winner of a maximal-length play is White iff L(G) is odd. If G is sequenceable, a directed terrace is a play of length n-1 and no play is longer, so L(G)=n-1; this is odd iff n is even."
+        },
+        "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+        "domains": "A finite group has a multiplication, identity, and finite cardinality. A play is a finite list of elements.",
+        "evidence": {
+          "audit_sha256": "af91865aee0d0d6dbe2df8862e247c7efa43aafd17485a53b1e325db6b81cc18",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d49ae8f26f1d519842191adbd8264108c0f5aa53f56f4c133301b6ded543c40b"
+        },
+        "nonvacuity": "The empty play is legal in every finite group. The cyclic groups of orders two and three illustrate the full-terrace and no-full-terrace cases.",
+        "preparer": "site-publication-9e2ca9220d1e81343d0cc5091cf2238ff6f3924b",
+        "reviewer": "site-review-BQuhhP2Y_zbr1GOSL-SVHgkW20aotR71EEVFoIraVi0",
+        "source_sha256": "a7708da6340164bea96a6a41824c1fab1dcd54ebd01e8400d85e4e72ce6c68bf",
+        "target_digest": "01fa16d48cc1cc6757205ab0c3e32990d08c4bf1ea652654419077121e786ded"
+      },
+      "source": {
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 2, Proposition 1, with proof in Section 2",
+        "path": "README.md",
+        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+        "revision": "9e2ca9220d1e81343d0cc5091cf2238ff6f3924b",
+        "sha256": "a7708da6340164bea96a6a41824c1fab1dcd54ebd01e8400d85e4e72ce6c68bf"
+      },
+      "state": "ready",
+      "target_digest": "01fa16d48cc1cc6757205ab0c3e32990d08c4bf1ea652654419077121e786ded"
     }
   }
 }
